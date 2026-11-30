@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { images } from '../../constants';
 import { AppWrap, MotionWrap } from '../../wrapper';
-import { client } from '../../client';
+import { sendContact } from '../../sendContact';
 import './Footer.scss';
 
 const Footer = () => {
@@ -13,6 +13,7 @@ const Footer = () => {
   });
   const [isFormSubmitted, setSsFormSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const { name, email, message } = formData;
 
@@ -21,20 +22,18 @@ const Footer = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setLoading(true);
+    setError('');
 
-    const contact = {
-      _type: 'contact',
-      name: name,
-      email: email,
-      message: message
-    };
-
-    client.create(contact).then(() => {
-      setLoading(false);
+    try {
+      await sendContact({ name, email, message });
       setSsFormSubmitted(true);
-    });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -86,7 +85,17 @@ const Footer = () => {
               onChange={handleChangeInput}
             />
           </div>
-          <button type="button" className="p-text" onClick={handleSubmit}>
+          {error && (
+            <p className="p-text" role="alert">
+              {error}
+            </p>
+          )}
+          <button
+            type="button"
+            className="p-text"
+            onClick={handleSubmit}
+            disabled={loading}
+          >
             {loading ? 'Sending' : 'Send Message'}
           </button>
         </div>
