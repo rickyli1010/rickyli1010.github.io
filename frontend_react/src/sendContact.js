@@ -4,9 +4,9 @@ const GENERIC_ERROR =
 // Sends the contact form to the contact_api function, which holds the Sanity
 // token. Throws an Error with a user-facing message when sending fails.
 export const sendContact = async (contact) => {
-  const url = process.env.REACT_APP_CONTACT_API_URL;
+  const url = import.meta.env.VITE_CONTACT_API_URL;
   if (!url) {
-    console.error('REACT_APP_CONTACT_API_URL is not set');
+    console.error('VITE_CONTACT_API_URL is not set');
     throw new Error(GENERIC_ERROR);
   }
 
