@@ -25,6 +25,7 @@ afterEach(() => {
   window.location.hash = '';
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('sections', () => {
@@ -161,6 +162,34 @@ describe('showcase', () => {
     expect(
       within(section).getByRole('link', { name: 'View site: Corner Cafe' })
     ).toHaveAttribute('href', cafe.href);
+  });
+
+  // One card fits at a time, and the row is halfway from the third to the fourth.
+  test.each([
+    ['next', 'forward', 1],
+    ['previous', 'back', -1]
+  ])('%s keeps going %s while the row is still moving', (button, _, direction) => {
+    const width = 300;
+    const scrollLeft = 2.5 * width;
+    const scrollTo = vi.fn();
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(6 * width);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+      const card = [...document.querySelectorAll('.showcase__card')].indexOf(this);
+      const left = card < 0 ? 0 : card * width - scrollLeft;
+      return { left, right: left + width };
+    });
+    const items = [1, 2, 3, 4, 5, 6].map((n) => ({ ...cafe, id: `cafe-${n}` }));
+    render(<App site={withShowcase(...items)} />);
+    const row = document.getElementById('showcase-row');
+    Object.assign(row, { scrollTo, scrollLeft });
+
+    fireEvent.click(screen.getByRole('button', { name: site.showcase[button] }));
+
+    const { left } = scrollTo.mock.calls[0][0];
+    expect(Math.sign(left - scrollLeft)).toBe(direction);
+    expect(Math.abs(left - scrollLeft)).toBeLessThanOrEqual(1.5 * width);
   });
 
   test('has no arrows while everything fits', () => {

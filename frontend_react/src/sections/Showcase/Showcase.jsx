@@ -2,15 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 
 import './Showcase.scss';
 
-// The first and last project that are fully in view.
+// The first and last project that are fully in view, or the nearest one if none
+// are, such as while the row is moving.
 const findInView = (row) => {
   const box = row.getBoundingClientRect();
   const cards = [...row.querySelectorAll('.showcase__card')];
+  const distances = cards.map((card) =>
+    Math.abs(card.getBoundingClientRect().left - box.left)
+  );
+  const nearest = distances.indexOf(Math.min(...distances));
   const full = cards.flatMap((card, i) => {
     const { left, right } = card.getBoundingClientRect();
     return left >= box.left - 2 && right <= box.right + 2 ? [i] : [];
   });
-  return { cards, first: full[0] ?? 0, last: full.at(-1) ?? 0 };
+  return { cards, first: full[0] ?? nearest, last: full.at(-1) ?? nearest };
 };
 
 const Arrow = ({ path }) => (

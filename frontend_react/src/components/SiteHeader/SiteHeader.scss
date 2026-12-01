@@ -94,7 +94,11 @@
       align-items: stretch;
       gap: 0;
       min-width: 13rem;
+      // Scrolls on short screens, since the header keeps it in place.
+      max-height: calc(100dvh - var(--header-height) - 1rem);
       padding: 0.5rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 14px;
