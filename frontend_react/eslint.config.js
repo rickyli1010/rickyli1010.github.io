@@ -15,7 +15,11 @@ export default [
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }]
+      'no-unused-vars': 'error'
     }
+  },
+  {
+    files: ['scripts/**', '*.config.js'],
+    languageOptions: { globals: globals.node }
   }
 ];

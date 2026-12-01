@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Ricky Li | Websites built and fixed for small businesses",
+    "description": "I build and fix websites for small businesses: new sites, bug fixes, improvements and custom tools.",
+    "url": "https://rickyli1010.github.io/",
+    "image": "/social.jpg",
+    "imageAlt": "Ricky Li. I build and fix websites for small businesses.",
+    "noscript": "This page needs JavaScript. You can also email me at"
+  },
+  "header": {
+    "name": "Ricky Li",
+    "home": "home",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "navLabel": "Main",
+    "nav": [
+      {
+        "id": "services",
+        "label": "Services"
+      },
+      {
+        "id": "showcase",
+        "label": "Showcase"
+      },
+      {
+        "id": "experience",
+        "label": "Experience"
+      },
+      {
+        "id": "process",
+        "label": "How I work"
+      },
+      {
+        "id": "about",
+        "label": "About"
+      },
+      {
+        "id": "contact",
+        "label": "Contact"
+      }
+    ]
+  },
+  "hero": {
+    "greeting": "Hello, I am",
+    "headline": "I build and fix websites for small businesses.",
+    "highlight": "build and fix",
+    "summary": "Need a simple site, or something repaired on the one you have? You work directly with an engineer who has over 10 years in software.",
+    "location": "Arizona, working remotely",
+    "cta": {
+      "label": "Tell me what you need",
+      "href": "#contact"
+    },
+    "portrait": {
+      "src": "/images/portrait.webp",
+      "alt": "Illustrated portrait of Ricky Li"
+    },
+    "badges": [
+      {
+        "id": "react",
+        "label": "React",
+        "image": "/images/react.webp"
+      },
+      {
+        "id": "node",
+        "label": "Node.js",
+        "image": "/images/node.webp"
+      },
+      {
+        "id": "vue",
+        "label": "Vue.js",
+        "image": "/images/vue.webp"
+      }
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "items": [
+      {
+        "id": "new-website",
+        "title": "A new website",
+        "description": "A fast, simple site for your business that works well on phones, with your services, your hours and a way to reach you."
+      },
+      {
+        "id": "fixes",
+        "title": "Fixes",
+        "description": "Broken forms, layout problems, errors and slow pages on custom-coded sites. Small jobs are welcome."
+      },
+      {
+        "id": "improvements",
+        "title": "Improvements",
+        "description": "New pages, a fresher design, better search and link previews, and a site that more people can use."
+      },
+      {
+        "id": "custom-tools",
+        "title": "Custom tools",
+        "description": "Dashboards, forms and reports, and connections between the systems you already use."
+      }
+    ]
+  },
+  "showcase": {
+    "title": "Showcase",
+    "intro": "Sites I designed and built to show what yours could look like.",
+    "linkLabel": "View site",
+    "rowLabel": "Showcase projects",
+    "browse": "Browse projects",
+    "previous": "Previous projects",
+    "next": "Next projects",
+    "of": "of",
+    "items": []
+  },
+  "experience": {
+    "title": "Experience",
+    "intro": "I've built software for large companies, and I bring the same care to small projects.",
+    "items": [
+      {
+        "id": "american-express",
+        "employer": "American Express",
+        "role": "Full-stack engineer, contract",
+        "description": "Built a reporting dashboard end to end, both the API and the React front end."
+      },
+      {
+        "id": "t-mobile",
+        "employer": "T-Mobile",
+        "role": "Software engineer",
+        "description": "Led the front end of an admin portal where teams could onboard themselves and automate their reporting."
+      },
+      {
+        "id": "discover",
+        "employer": "Discover Financial Services",
+        "role": "Senior full-stack engineer",
+        "description": "Shipped a notification system that saved $1.2M a year, and built internal applications used by more than 3,000 call center agents."
+      }
+    ]
+  },
+  "process": {
+    "title": "How I work",
+    "steps": [
+      {
+        "id": "tell",
+        "title": "Tell me what you need",
+        "description": "Describe the site you want, or what is broken. A link and a screenshot help."
+      },
+      {
+        "id": "agree",
+        "title": "We agree on what's included",
+        "description": "You get a clear description of the work before I start."
+      },
+      {
+        "id": "review",
+        "title": "I do the work, you review it",
+        "description": "You see it and ask for changes before it goes live."
+      },
+      {
+        "id": "handover",
+        "title": "I hand everything over",
+        "description": "The code and the accounts are yours, so you are not locked in."
+      }
+    ]
+  },
+  "about": {
+    "title": "About",
+    "paragraph": "I've spent over 10 years building software, including work for American Express, T-Mobile and Discover. I studied both computer science and business administration, so I start with what your site needs to do for your business.",
+    "skillsTitle": "Skills",
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Vue.js",
+      "Angular",
+      "Node.js",
+      "Java",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "AWS"
+    ],
+    "educationTitle": "Education",
+    "education": [
+      "B.S. Computer Science, California State University, East Bay",
+      "B.S. Business Administration, California State University, East Bay"
+    ],
+    "earlier": "Earlier: BIOS and QA engineer at Super Micro Computer.",
+    "photo": {
+      "src": "",
+      "alt": "Ricky Li",
+      "initials": "RL"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "What do you need, or what's broken? A link to your site helps.",
+    "email": "rickyli0321@gmail.com",
+    "emailButton": "Email me",
+    "form": {
+      "name": "Your name",
+      "email": "Your email",
+      "message": "What do you need?",
+      "submit": "Send message",
+      "sending": "Sending",
+      "success": "Thank you for getting in touch!",
+      "error": "Sorry, your message could not be sent. Please email me instead."
+    }
+  },
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/ricky1010"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/rickyli1010"
+    }
+  ]
+}

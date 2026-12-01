@@ -4,8 +4,8 @@ import { afterEach } from 'vitest';
 
 afterEach(cleanup);
 
-// jsdom has no IntersectionObserver, which motion's whileInView needs.
-globalThis.IntersectionObserver = class {
+// jsdom has no ResizeObserver, which the showcase needs.
+globalThis.ResizeObserver = class {
   observe() {}
   unobserve() {}
   disconnect() {}

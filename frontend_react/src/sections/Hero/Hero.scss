@@ -1,0 +1,146 @@
+.hero {
+  padding: clamp(2rem, 5vw, 3.5rem) 0 0;
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  &__copy {
+    padding-bottom: clamp(2rem, 6vw, 5rem);
+  }
+
+  &__greeting {
+    color: var(--muted);
+    font-size: 1.1875rem;
+    font-weight: 500;
+
+    strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+
+  h1 {
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+
+    span {
+      color: var(--accent);
+    }
+  }
+
+  &__summary {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+    font-size: 1.1875rem;
+  }
+
+  &__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 2rem;
+
+    span {
+      color: var(--muted);
+    }
+  }
+
+  &__figure {
+    position: relative;
+    align-self: end;
+    width: 100%;
+    max-width: 29rem;
+    margin-inline: auto;
+
+    &::before {
+      content: '';
+      position: absolute;
+      right: 4%;
+      bottom: 0;
+      left: 4%;
+      aspect-ratio: 1 / 1.06;
+      background: var(--disc);
+      border-radius: 50% 50% 0 0 / 47% 47% 0 0;
+    }
+
+    > img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      transform: scaleX(-1);
+    }
+  }
+
+  &__badges {
+    li {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      aspect-ratio: 1;
+    }
+
+    img {
+      width: 52%;
+      height: 52%;
+      object-fit: contain;
+    }
+
+    li:nth-child(1) {
+      top: 17%;
+      right: 2%;
+      width: 4.6rem;
+    }
+
+    li:nth-child(2) {
+      top: 43%;
+      right: -5%;
+      width: 5.8rem;
+    }
+
+    li:nth-child(3) {
+      top: 30%;
+      left: 1%;
+      width: 4rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    &__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__copy {
+      padding-bottom: 0;
+    }
+
+    &__figure {
+      max-width: 19rem;
+    }
+
+    &__badges {
+      li:nth-child(1) {
+        width: 3.8rem;
+      }
+
+      li:nth-child(2) {
+        right: -2%;
+        width: 4.6rem;
+      }
+
+      li:nth-child(3) {
+        width: 3.2rem;
+      }
+    }
+  }
+}

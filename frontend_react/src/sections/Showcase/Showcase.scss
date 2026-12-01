@@ -1,0 +1,168 @@
+// One row at any count. The projects fill the width while they fit, then scroll
+// sideways with part of the next one showing.
+.showcase {
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+
+    p {
+      margin-right: 0.4rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      background: var(--card);
+      border: 1px solid var(--field-border);
+      border-radius: 50%;
+      color: var(--ink);
+      cursor: pointer;
+
+      &[aria-disabled='true'] {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+  }
+
+  // The padding leaves room for the cards' focus outlines.
+  &__row {
+    --gap: 1.5rem;
+    margin: 1.75rem -6px 0;
+    padding: 6px 6px 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 6px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    @media (max-width: 48rem) {
+      --gap: 1rem;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      scroll-padding-inline: 1.25rem;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: var(--gap);
+
+    &:not(:has(> :nth-child(2))) {
+      grid-auto-columns: 100%;
+    }
+  }
+
+  &__card {
+    // Keeps the links' hidden text inside the card, or the page scrolls sideways.
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    scroll-snap-align: start;
+
+    h3 {
+      margin: 0.8rem 0 0.4rem;
+      font-size: 1.45rem;
+    }
+  }
+
+  &__image {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--disc);
+    box-shadow: 0 0 0 1px var(--rule);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 1.4rem 1.5rem 1.6rem;
+
+    a {
+      margin-top: auto;
+      padding-top: 1.1rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  &__kind {
+    color: var(--muted);
+
+    span {
+      display: inline-block;
+      margin-right: 0.35rem;
+      padding: 0.1rem 0.7rem;
+      background: var(--tint);
+      border-radius: 999px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+
+  @media (min-width: 48.01rem) {
+    &__list {
+      grid-auto-columns: minmax(0, 1fr);
+
+      &:has(> :nth-child(3)) {
+        grid-auto-columns: calc((100% - 2 * var(--gap)) / 2.25);
+      }
+    }
+
+    // A single project is one wide card.
+    &__list:not(:has(> :nth-child(2))) > &__card {
+      flex-direction: row;
+    }
+
+    &__list:not(:has(> :nth-child(2))) &__image {
+      width: 60%;
+    }
+
+    &__list:not(:has(> :nth-child(2))) &__text {
+      justify-content: center;
+
+      a {
+        margin-top: 0;
+      }
+    }
+  }
+
+  @media (min-width: 60.01rem) {
+    &__list:has(> :nth-child(3)) {
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    &__list:has(> :nth-child(4)) {
+      grid-auto-columns: calc((100% - 3 * var(--gap)) / 3.25);
+    }
+  }
+}
