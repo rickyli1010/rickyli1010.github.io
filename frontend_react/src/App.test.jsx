@@ -202,6 +202,19 @@ describe('contact', () => {
     expect(screen.queryByLabelText(form.name)).not.toBeInTheDocument();
   });
 
+  test.each([
+    ['only in the footer, below the button', '', false],
+    ['next to the form too', url, true]
+  ])('shows the email address %s', (_, value, inSection) => {
+    vi.stubEnv('VITE_CONTACT_API_URL', value);
+    render(<App />);
+    const address = (role) =>
+      within(screen.getByRole(role)).queryAllByRole('link', { name: email });
+
+    expect(address('contentinfo')).toHaveLength(1);
+    expect(address('main')).toHaveLength(inSection ? 1 : 0);
+  });
+
   test('sends the message and moves focus to the confirmation', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, status: 201 });
     renderForm(fetch);

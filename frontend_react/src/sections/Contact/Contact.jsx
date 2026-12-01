@@ -89,14 +89,15 @@ const Contact = ({ copy }) => {
         <div>
           <h2 id="contact-title">{copy.title}</h2>
           <p className="lead">{copy.intro}</p>
-          {!url && (
+          {url ? (
+            <p className="contact__email">
+              <a href={mailto}>{copy.email}</a>
+            </p>
+          ) : (
             <a className="button contact__button" href={mailto}>
               {copy.emailButton}
             </a>
           )}
-          <p className="contact__email">
-            <a href={mailto}>{copy.email}</a>
-          </p>
         </div>
         {url && <ContactForm copy={copy.form} url={url} />}
       </div>
