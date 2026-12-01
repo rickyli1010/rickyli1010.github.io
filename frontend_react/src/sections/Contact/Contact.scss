@@ -1,0 +1,68 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+
+  &__button {
+    margin-top: 1.75rem;
+  }
+
+  &__email {
+    margin-top: 1.25rem;
+    overflow-wrap: anywhere;
+
+    a {
+      color: var(--accent);
+      font-weight: 700;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  &__form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+
+    .button {
+      justify-self: start;
+    }
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    background: var(--band);
+    border: 1px solid var(--field-border);
+    border-radius: 12px;
+    color: var(--ink);
+    font: 400 1.0625rem/1.5 var(--font);
+  }
+
+  textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  &__error {
+    color: var(--error);
+    font-weight: 700;
+  }
+
+  &__sent {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 60rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,23 @@
+.site-footer {
+  padding: 1.5rem 0;
+  background: var(--pale);
+  border-top: 1px solid var(--rule);
+
+  .wrap,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .wrap {
+    justify-content: space-between;
+  }
+
+  a {
+    display: block;
+    padding: 0.35rem 0;
+    text-underline-offset: 0.25em;
+  }
+}
