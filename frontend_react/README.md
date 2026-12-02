@@ -21,7 +21,8 @@ in `src/content/checkContent.js`.
 
 The section and its nav link are hidden while `showcase.items` is empty. To add a sample:
 
-1. Put the page in `public/samples/<name>/index.html`.
+1. Put the page in `public/samples/<name>/index.html`. A sample with its own
+   repository, such as Calloway Ridge, is published first and uses its full address as `href`.
 2. Put a screenshot in `public/showcase/<name>.webp`, about 1600 x 1000.
 3. Add an entry to `showcase.items`, best project first:
 

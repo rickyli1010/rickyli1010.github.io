@@ -106,7 +106,18 @@
     "previous": "Previous projects",
     "next": "Next projects",
     "of": "of",
-    "items": []
+    "items": [
+      {
+        "id": "calloway-ridge",
+        "title": "Calloway Ridge",
+        "business": "Restaurant",
+        "label": "Sample project",
+        "description": "A dark, candlelit site for an invented steakhouse, with a dinner menu, the week's hours and a reservation form one click away on every screen.",
+        "image": "/showcase/calloway-ridge.webp",
+        "alt": "Home page of the Calloway Ridge sample site, with the restaurant's name beside wine being poured by candlelight",
+        "href": "https://calloway-ridge-steakhouse.rickyli0321.workers.dev/"
+      }
+    ]
   },
   "experience": {
     "title": "Experience",
