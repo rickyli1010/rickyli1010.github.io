@@ -116,6 +116,16 @@
         "image": "/showcase/calloway-ridge.webp",
         "alt": "Home page of the Calloway Ridge sample site, with the restaurant's name beside wine being poured by candlelight",
         "href": "https://calloway-ridge-steakhouse.rickyli0321.workers.dev/"
+      },
+      {
+        "id": "tolliver-and-sons",
+        "title": "Tolliver & Sons",
+        "business": "Plumbing and HVAC",
+        "label": "Sample project",
+        "description": "A bold site for an invented Kansas City plumbing and heating company, with the phone number on every screen, upfront prices and a page for each service.",
+        "image": "/showcase/tolliver-and-sons.webp",
+        "alt": "Home page of the Tolliver & Sons sample site, with the headline “One call fixes the pipes and the furnace” beside a plumber working under a sink",
+        "href": "https://tolliver-and-sons-plumbing-hvac.rickyli0321.workers.dev/"
       }
     ]
   },
