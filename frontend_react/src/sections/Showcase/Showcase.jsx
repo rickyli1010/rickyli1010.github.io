@@ -37,6 +37,64 @@ const Arrow = ({ path }) => (
   </svg>
 );
 
+// One project. A makeover also has its old site: two buttons switch the
+// screenshot between after and before, and a second link opens the old site.
+const ShowcaseCard = ({ item, copy }) => {
+  const [showBefore, setShowBefore] = useState(false);
+  const { before } = item;
+  const shown = before && showBefore ? before : item;
+
+  return (
+    <li className="card showcase__card">
+      <div className="showcase__image">
+        <img src={shown.image} alt={shown.alt} loading="lazy" />
+        {before && (
+          <div
+            className="showcase__switch"
+            role="group"
+            aria-label={`${copy.view}: ${item.title}`}
+          >
+            <button
+              type="button"
+              aria-pressed={!showBefore}
+              onClick={() => setShowBefore(false)}
+            >
+              {copy.afterLabel}
+            </button>
+            <button
+              type="button"
+              aria-pressed={showBefore}
+              onClick={() => setShowBefore(true)}
+            >
+              {copy.beforeLabel}
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="showcase__text">
+        <p className="showcase__kind">
+          <span>{item.label}</span> {item.business}
+        </p>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+        {item.result && <p className="showcase__result">{item.result}</p>}
+        <p className="showcase__links">
+          <a href={item.href}>
+            {copy.linkLabel}
+            <span className="visually-hidden">: {item.title}</span>
+          </a>
+          {before && (
+            <a href={before.href}>
+              {copy.beforeLinkLabel}
+              <span className="visually-hidden">: {item.title}</span>
+            </a>
+          )}
+        </p>
+      </div>
+    </li>
+  );
+};
+
 const Showcase = ({ copy }) => {
   const { items } = copy;
   const rowRef = useRef(null);
@@ -146,22 +204,7 @@ const Showcase = ({ copy }) => {
         >
           <ul className="showcase__list">
             {items.map((item) => (
-              <li key={item.id} className="card showcase__card">
-                <div className="showcase__image">
-                  <img src={item.image} alt={item.alt} loading="lazy" />
-                </div>
-                <div className="showcase__text">
-                  <p className="showcase__kind">
-                    <span>{item.label}</span> {item.business}
-                  </p>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <a href={item.href}>
-                    {copy.linkLabel}
-                    <span className="visually-hidden">: {item.title}</span>
-                  </a>
-                </div>
-              </li>
+              <ShowcaseCard key={item.id} item={item} copy={copy} />
             ))}
           </ul>
         </div>

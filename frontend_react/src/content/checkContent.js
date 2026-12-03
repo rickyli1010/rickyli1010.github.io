@@ -5,6 +5,7 @@ const text = 'text'; // must be a non-empty string
 const optional = 'optional'; // must be a string, may be empty
 const list = (item) => ({ list: item });
 const optionalList = (item) => ({ list: item, optional: true });
+const maybe = (shape) => ({ maybe: shape }); // may be left out; checked when present
 
 const item = { id: text, title: text, description: text };
 
@@ -46,6 +47,11 @@ const SHAPE = {
     previous: text,
     next: text,
     of: text, // as in "1–3 of 6"
+    // For a makeover: the switch between the two screenshots, and the old site's link.
+    view: text, // names the switch for screen readers, as in "Show: Hannah's"
+    afterLabel: text,
+    beforeLabel: text,
+    beforeLinkLabel: text,
     items: optionalList({
       id: text,
       title: text,
@@ -54,7 +60,10 @@ const SHAPE = {
       description: text,
       image: text, // for example "/showcase/cafe.webp", stored in public/
       alt: text,
-      href: text // "/samples/cafe/", stored in public/, or "https://..."
+      href: text, // "/samples/cafe/", stored in public/, or "https://..."
+      // A makeover: the old site, which the card can switch to.
+      before: maybe({ image: text, alt: text, href: text }),
+      result: maybe(text) // one measured difference, for example load time
     })
   },
   experience: {
@@ -95,6 +104,11 @@ const isObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
 const walk = (value, shape, path, errors) => {
+  if (shape.maybe) {
+    walk(value, shape.maybe, path, errors);
+    return;
+  }
+
   if (shape === text || shape === optional) {
     if (typeof value !== 'string') {
       errors.push(`${path}: expected text`);
@@ -132,7 +146,7 @@ const walk = (value, shape, path, errors) => {
   }
   for (const key of Object.keys(shape)) {
     if (key in value) walk(value[key], shape[key], at(key), errors);
-    else errors.push(`${at(key)}: is missing`);
+    else if (!shape[key].maybe) errors.push(`${at(key)}: is missing`);
   }
 };
 
@@ -158,8 +172,13 @@ export const findBrokenShowcase = (site, exists) => {
   const items = site?.showcase?.items;
   if (!Array.isArray(items)) return [];
 
-  return items.filter(isObject).flatMap(({ image, href }, i) => {
-    const at = `showcase.items[${i}]`;
+  const pairs = items.filter(isObject).flatMap((entry, i) => {
+    const pair = [[`showcase.items[${i}]`, entry]];
+    if (isObject(entry.before)) pair.push([`showcase.items[${i}].before`, entry.before]);
+    return pair;
+  });
+
+  return pairs.flatMap(([at, { image, href }]) => {
     const problems = [];
 
     if (typeof image === 'string') {
