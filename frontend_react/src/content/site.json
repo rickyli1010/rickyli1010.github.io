@@ -106,6 +106,10 @@
     "previous": "Previous projects",
     "next": "Next projects",
     "of": "of",
+    "view": "Show",
+    "afterLabel": "After",
+    "beforeLabel": "Before",
+    "beforeLinkLabel": "View old site",
     "items": [
       {
         "id": "calloway-ridge",
@@ -126,6 +130,22 @@
         "image": "/showcase/tolliver-and-sons.webp",
         "alt": "Home page of the Tolliver & Sons sample site, with the headline “One call fixes the pipes and the furnace” beside a plumber working under a sink",
         "href": "https://tolliver-and-sons-plumbing-hvac.rickyli0321.workers.dev/"
+      },
+      {
+        "id": "hannahs-hair-studio",
+        "title": "Hannah’s Hair Studio",
+        "business": "Hair salon",
+        "label": "Makeover",
+        "description": "An invented Richmond salon's dated site, rebuilt with prices up front, a page for every service and online booking that offers only times that fit.",
+        "image": "/showcase/hannahs-hair-studio.webp",
+        "alt": "The new home page of the Hannah's Hair Studio sample site: the headline “Good hair, close to home” beside an arched photo of the salon",
+        "href": "https://hannahs-hair-studio.rickyli0321.workers.dev/",
+        "before": {
+          "image": "/showcase/hannahs-hair-studio-before.webp",
+          "alt": "The old home page of the Hannah's Hair Studio sample site: a peach script header, a dark menu bar and a photo slideshow, in a fixed-width 2014 layout",
+          "href": "https://hannahs-hair-studio.rickyli0321.workers.dev/before/"
+        },
+        "result": "On a phone over slow 4G: loads in 3.2 seconds instead of 17, and downloads 0.5 MB instead of 3.2 MB."
       }
     ]
   },

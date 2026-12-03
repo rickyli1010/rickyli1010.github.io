@@ -98,6 +98,39 @@ describe('showcase', () => {
     expect(findBrokenShowcase(withItems(cafe), exists)).toEqual([]);
   });
 
+  const makeover = {
+    ...cafe,
+    label: 'Makeover',
+    before: { image: '/showcase/cafe.webp', alt: 'The old Corner Cafe site', href: 'https://example.com/old/' },
+    result: 'Loads in 2 seconds instead of 9.'
+  };
+
+  test('accepts a makeover with its old site and a result', () => {
+    expect(findErrors(withItems(makeover))).toEqual([]);
+    expect(findBrokenShowcase(withItems(makeover), exists)).toEqual([]);
+  });
+
+  test.each(['image', 'alt', 'href'])("requires the old site's %s", (field) => {
+    const entry = structuredClone(makeover);
+    delete entry.before[field];
+    expect(findErrors(withItems(entry))).toEqual([
+      `showcase.items[0].before.${field}: is missing`
+    ]);
+  });
+
+  test('checks the old site like the new one', () => {
+    const entry = structuredClone(makeover);
+    entry.before.image = '/showcase/old.webp';
+    entry.before.href = 'ftp://example.com';
+    expect(findBrokenShowcase(withItems(entry), exists)).toEqual([
+      'showcase.items[0].before.image: public/showcase/old.webp does not exist',
+      'showcase.items[0].before.href: must start with "/" or "https://"'
+    ]);
+    expect(findErrors(withItems({ ...makeover, result: '' }))).toEqual([
+      'showcase.items[0].result: is empty'
+    ]);
+  });
+
   test.each(['label', 'alt', 'href', 'image'])('requires %s', (field) => {
     const entry = { ...cafe };
     delete entry[field];

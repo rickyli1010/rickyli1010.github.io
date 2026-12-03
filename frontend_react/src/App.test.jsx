@@ -192,6 +192,51 @@ describe('showcase', () => {
     expect(Math.abs(left - scrollLeft)).toBeLessThanOrEqual(1.5 * width);
   });
 
+  const makeover = {
+    ...cafe,
+    id: 'salon',
+    title: 'Corner Salon',
+    label: 'Makeover',
+    image: '/showcase/salon.webp',
+    alt: 'The new Corner Salon site',
+    href: 'https://example.com/',
+    before: { image: '/showcase/salon-before.webp', alt: 'The old Corner Salon site', href: 'https://example.com/before/' },
+    result: 'Loads in 2 seconds instead of 9.'
+  };
+
+  test('a makeover switches between the new and the old site', () => {
+    render(<App site={withShowcase(makeover)} />);
+    const section = screen.getByRole('region', { name: site.showcase.title });
+    const group = within(section).getByRole('group', { name: `${site.showcase.view}: Corner Salon` });
+    const after = within(group).getByRole('button', { name: site.showcase.afterLabel });
+    const before = within(group).getByRole('button', { name: site.showcase.beforeLabel });
+
+    expect(after).toHaveAttribute('aria-pressed', 'true');
+    expect(within(section).getByRole('img')).toHaveAttribute('src', makeover.image);
+
+    fireEvent.click(before);
+    expect(before).toHaveAttribute('aria-pressed', 'true');
+    expect(after).toHaveAttribute('aria-pressed', 'false');
+    expect(within(section).getByRole('img', { name: makeover.before.alt })).toHaveAttribute(
+      'src',
+      makeover.before.image
+    );
+
+    fireEvent.click(after);
+    expect(within(section).getByRole('img', { name: makeover.alt })).toBeInTheDocument();
+    expect(within(section).getByText(makeover.result)).toBeInTheDocument();
+    expect(
+      within(section).getByRole('link', { name: `${site.showcase.beforeLinkLabel}: Corner Salon` })
+    ).toHaveAttribute('href', makeover.before.href);
+  });
+
+  test('a sample without an old site has no switch and one link', () => {
+    render(<App site={withShowcase(cafe)} />);
+    const section = screen.getByRole('region', { name: site.showcase.title });
+    expect(within(section).queryByRole('group')).not.toBeInTheDocument();
+    expect(within(section).getAllByRole('link')).toHaveLength(1);
+  });
+
   test('has no arrows while everything fits', () => {
     render(<App site={withShowcase(cafe)} />);
     expect(
