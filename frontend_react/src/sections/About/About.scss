@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1.5rem, 5vw, 4rem);
+  gap: var(--column-gap);
 
   &__photo {
     display: grid;
@@ -33,7 +33,7 @@
   &__facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 3rem;
+    gap: 1.5rem var(--column-gap);
     max-width: 46rem;
     margin-top: 1.75rem;
 

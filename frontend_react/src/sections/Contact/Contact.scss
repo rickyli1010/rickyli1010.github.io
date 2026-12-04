@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: start;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: var(--column-gap);
 
   &__button {
     margin-top: 1.75rem;

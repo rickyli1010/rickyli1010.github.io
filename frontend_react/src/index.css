@@ -1,3 +1,9 @@
+/* Hallmark · checked: 2026-12-03 · genre: editorial (inferred)
+ * floor: 0 FAIL in what a polish fixes · fixed: 10 (4, 24b, 26b, 34, 38iii, 39b, 48, 50, 54, 72) · structural: 6 printed (8, 9, 42, 44c, 58, 77)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · dismissed 41 · text takes var(--ink), which the dark scheme swaps with the surfaces; the arch and badge discs hold no text */
+/* Hallmark · dismissed 28a · the first showcase screenshot sits below the fold; the hero portrait is the LCP and has fetchpriority high */
+
 :root {
   color-scheme: light dark;
   --font: 'DM Sans', system-ui, sans-serif;
@@ -13,9 +19,11 @@
   --disc: #d5ddf4;
   --tint: #fdecd8;
   --error: #a4161a;
+  --shadow: rgb(13 16 32 / 0.18);
 
   --header-height: 4.5rem;
   --radius: 18px;
+  --column-gap: clamp(1.5rem, 4vw, 4rem); /* between the columns of a section */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +38,7 @@
     --disc: #28316b;
     --tint: #46321f;
     --error: #ff9c9c;
+    --shadow: rgb(4 6 16 / 0.5);
   }
 }
 
@@ -44,21 +53,36 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
+  caret-color: var(--accent);
+  scrollbar-color: var(--field-border) var(--pale);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 body {
   background: var(--pale);
   color: var(--ink);
   font: 400 1.0625rem/1.6 var(--font);
+  overflow-x: clip;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1,
 h2,
 h3 {
+  min-width: 0;
   line-height: 1.1;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -139,6 +163,10 @@ main:focus {
   font: 700 1.0625rem/1.3 var(--font);
   text-decoration: none;
   cursor: pointer;
+}
+
+.button:active {
+  transform: translateY(1px);
 }
 
 .button:hover {
