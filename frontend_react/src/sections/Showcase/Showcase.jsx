@@ -72,10 +72,10 @@ const ShowcaseCard = ({ item, copy }) => {
         )}
       </div>
       <div className="showcase__text">
-        <p className="showcase__kind">
-          <span>{item.label}</span> {item.business}
-        </p>
         <h3>{item.title}</h3>
+        <p className="showcase__kind">
+          <span>{item.label}</span> <span>{item.business}</span>
+        </p>
         <p>{item.description}</p>
         {item.result && <p className="showcase__result">{item.result}</p>}
         <p className="showcase__links">

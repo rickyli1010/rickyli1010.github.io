@@ -28,8 +28,8 @@ const Hero = ({ copy, name }) => {
           <img
             src={portrait.src}
             alt={portrait.alt}
-            width="896"
-            height="1152"
+            width="960"
+            height="1279"
             fetchPriority="high"
           />
           <ul className="hero__badges">
