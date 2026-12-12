@@ -157,19 +157,19 @@
         "id": "american-express",
         "employer": "American Express",
         "role": "Full-stack engineer, contract",
-        "description": "Built a reporting dashboard end to end, both the API and the React front end."
+        "description": "Built a reporting dashboard end to end, from the server to the screens people use."
       },
       {
         "id": "t-mobile",
         "employer": "T-Mobile",
         "role": "Software engineer",
-        "description": "Led the front end of an admin portal where teams could onboard themselves and automate their reporting."
+        "description": "Led the front end of a portal that let teams set themselves up and automate their reports."
       },
       {
         "id": "discover",
         "employer": "Discover Financial Services",
         "role": "Senior full-stack engineer",
-        "description": "Shipped a notification system that saved $1.2M a year, and built internal applications used by more than 3,000 call center agents."
+        "description": "Shipped a notification system that saved $1.2M a year, and built tools used by more than 3,000 call center agents."
       }
     ]
   },
@@ -230,7 +230,7 @@
   "contact": {
     "title": "Contact",
     "intro": "What do you need, or what's broken? A link to your site helps.",
-    "email": "rickyli0321@gmail.com",
+    "email": "rickyli.digital@gmail.com",
     "emailButton": "Email me",
     "form": {
       "name": "Your name",
